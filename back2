@@ -5,8 +5,8 @@
 #define Ki 0.0
 #define rightMaxSpeed 255
 #define leftMaxSpeed 255
-#define rightBaseSpeed 80// robot için kp ve kd değerlerini tutturduysanız şayet motorların dönmesi gereken hız budur
-#define leftBaseSpeed 80// yukarıdaki değer ile aynıdır
+#define rightBaseSpeed 80 
+#define leftBaseSpeed 80
 #define leftMinSpeed 40
 #define rightMinSpeed 40
 #define LED_PIN 5
@@ -48,7 +48,7 @@ void setup()
 
   qtr.setEmitterPin(12);
   pinMode(LED_BUILTIN, OUTPUT);
-  digitalWrite(LED_BUILTIN, HIGH); // turn on Arduino's LED to indicate we are in calibration mode
+  digitalWrite(LED_BUILTIN, HIGH);
   digitalWrite(LED_PIN, HIGH);
 
   for (uint16_t i = 0; i < 100; i++)
@@ -57,12 +57,12 @@ void setup()
    
   }
   
-  digitalWrite(LED_BUILTIN, LOW); // turn off Arduino's LED to indicate we are through with calibration
+  digitalWrite(LED_BUILTIN, LOW);
   digitalWrite(LED_PIN, LOW);
    pinMode(trigPin,OUTPUT);
   pinMode(echoPin,INPUT);
   
-  delay(1000); // Ana döngüye girmeden önce botu konumlandırmak için 1 saniye bekleyin
+  delay(1000);
 }
 
 int lastError = 0;
@@ -73,10 +73,10 @@ void loop()
   prevTime = currentTime;
  
   digitalWrite(trigPin, LOW);
-  delayMicroseconds(5); //5 Mikrosaniye(saniyenin milyonda biri) beklemesini belirtiyoruz.
-  digitalWrite(trigPin, HIGH);// Daha sonra pinimizin ses dalgası göndermesi için emir veriyoruz.
+  delayMicroseconds(5);
+  digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);   //Yeni ses dalgası üretebilmesi için trig pinimizi pasif durumuna getiriyoruz.
+  digitalWrite(trigPin, LOW);
   
   unsigned long uzaklik = pulseWidth / 58;
   if(uzaklik > 200){ 
